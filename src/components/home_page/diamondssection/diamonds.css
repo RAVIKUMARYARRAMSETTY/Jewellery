@@ -1,0 +1,124 @@
+/* fonts — remove if already included globally */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+.diamonds-section {
+  background: #fff;
+  padding: 36px 0 56px;
+}
+
+/* container class used elsewhere — keep consistent with your project */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Section heading (serif, centered) */
+.diamonds-heading {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 20px;
+  text-align: center;
+  color: #222;
+  margin: 0 0 18px;
+  letter-spacing: 0.02em;
+}
+
+/* Row: two equal tiles with gap */
+.diamonds-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Tile anchor to be clickable */
+.diamond-tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  height: 240px;               /* target height similar to reference */
+  background: #111;
+  text-decoration: none;
+  -webkit-font-smoothing: antialiased;
+  transition: transform .28s ease, box-shadow .28s ease;
+  box-shadow: 0 6px 20px rgba(10,10,10,0.08);
+}
+
+/* image fills tile while preserving crop like the reference */
+.diamond-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform-origin: center center;
+  transition: transform .6s ease;
+}
+
+/* subtle overlay to darken edges so white label is readable */
+.tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.35) 70%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* label in bottom-left with white uppercase text and arrow */
+.tile-label {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 3;
+}
+
+/* label text styling */
+.label-text {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-shadow: 0 6px 24px rgba(0,0,0,0.45);
+}
+
+/* arrow styling */
+.label-arrow {
+  color: #fff;
+  opacity: 0.95;
+  transform: translateX(0);
+  transition: transform .24s ease;
+}
+
+/* hover effect: zoom image slightly and shift arrow a bit */
+.diamond-tile:hover .diamond-image {
+  transform: scale(1.1);
+}
+.diamond-tile:hover .label-arrow {
+  transform: translateX(6px);
+}
+
+/* small devices: stack tiles and reduce height */
+@media (max-width: 780px) {
+  .diamonds-row {
+    grid-template-columns: 1fr;
+  }
+  .diamond-tile {
+    height: 360px; /* taller on small screens for better visual */
+  }
+  .label-text { font-size: 18px; }
+}
+
+/* tweak for very large screens */
+@media (min-width: 1400px) {
+  .diamonds-row { gap: 28px; }
+  .diamond-tile { height: 280px; }
+  .label-text { font-size: 18px; }
+}

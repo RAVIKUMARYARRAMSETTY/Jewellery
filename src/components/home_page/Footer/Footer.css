@@ -1,0 +1,19 @@
+/* src/components/Footer/Footer.css */
+.site-footer { background:#1f1f1f; color:#fff; font-family: system-ui, Arial; }
+.footer-top { text-align:center; padding:28px 16px; border-top: 8px solid rgba(0,0,0,0.6); }
+.footer-logo img { width:64px; height:64px; border-radius:50%; background:#f6eaf0; padding:8px; display:inline-block; }
+.logo-fallback { width:64px; height:64px; border-radius:50%; background:#f6eaf0; display:inline-flex; align-items:center; justify-content:center; color:#111; font-weight:700; }
+.brand-name { margin-top:12px; font-weight:600; letter-spacing:1px; }
+
+.footer-nav-area { padding:18px 0; border-top:1px solid rgba(255,255,255,0.03); border-bottom:1px solid rgba(255,255,255,0.02); }
+.footer-nav { display:grid; grid-template-columns:repeat(6,1fr); gap:28px; max-width:1200px; margin:0 auto; padding:0 24px; }
+.nav-col h4 { margin:0 0 8px 0; font-size:16px; font-weight:600; color:#fff; }
+.nav-col ul { list-style:none; margin:0; padding:0; }
+.nav-col a { color:#bdb6b6; text-decoration:none; margin-bottom:10px; display:block; font-size:14px; }
+.nav-col a:hover { color:#fff; text-decoration:underline; }
+
+.footer-bottom { padding:18px 0 34px; text-align:center; }
+.footer-sep { border:none; border-top:1px solid rgba(255,255,255,0.04); margin:0 0 18px 0; }
+copyright { color:#8f8a8a; }
+@media (max-width:980px) { .footer-nav { grid-template-columns:repeat(3,1fr); gap:18px; } }
+@media (max-width:640px) { .footer-nav { grid-template-columns:repeat(2,1fr); gap:12px; } }

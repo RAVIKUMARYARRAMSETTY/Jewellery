@@ -1,0 +1,8 @@
+/* reset-ish */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body,#root { height: 100%; font-family: "Inter", Arial, sans-serif; color: #222; }
+
+/* page wide container behavior */
+main { min-height: 60vh; }
+
+/* load a nice default font via google in index.html if you want */

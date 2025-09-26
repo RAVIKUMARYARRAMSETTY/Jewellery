@@ -1,0 +1,123 @@
+:root {
+  --page-gap: 24px;
+  --card-radius: 16px;
+  --shadow: 0 10px 30px rgba(20,20,20,0.08);
+  --pill-bg: rgba(230,216,251,0.9);
+  --pill-color: #6a0dad;
+}
+
+/* Section wrapper */
+.collections-hero {
+  width: 100%;
+  margin: 0;
+  padding: 28px 0;
+  background: #fff;
+  font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* pill title */
+.title-pill {
+  display: inline-block;
+  background: var(--pill-bg);
+  color: var(--pill-color);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  margin: 8px 40px;
+  box-shadow: 0 6px 20px rgba(110,40,180,0.06);
+}
+
+/* Grid: left big + right 2×2 */
+.hero-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40% 60%;
+  gap: var(--page-gap);
+  margin-top: 18px;
+  padding: 0 40px;
+  align-items: stretch;
+}
+
+/* Left hero card */
+.hero-left {
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-left .hero-img {
+  width: 100%;
+  height: 100%;        /* let it stretch fully */
+  min-height: 500px;   /* bigger height for desktop */
+  object-fit: cover;   /* ensures proper scaling */
+  display: block;
+}
+
+/* Right grid (2×2) */
+.hero-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(2, 1fr);
+  gap: (-page-gap);
+}
+
+/* Each small card */
+.card {
+  border-radius: (--card-radius);
+  overflow: hidden;
+  background: white;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img {
+  width: 100%;
+  height: 2000%;
+  object-fit: cover;   /* keeps aspect ratio */
+  flex: 1;
+}
+
+/* caption below */
+.card-caption {
+  padding: 12px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  color: #444;
+}
+
+/* --- Responsive tweaks --- */
+@media (max-width: 1100px) {
+  .hero-left .hero-img {
+    min-height: 420px;
+  }
+}
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+  .hero-left .hero-img {
+    min-height: 360px;
+  }
+  .hero-right {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 220px;
+    margin-top: 18px;
+  }
+}
+@media (max-width: 600px) {
+  .title-pill {
+    margin-left: 16px;
+  }
+  .hero-left .hero-img {
+    min-height: 260px;
+  }
+  .hero-right {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 200px;
+  }
+}

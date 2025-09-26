@@ -1,0 +1,38 @@
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* hides horizontal scrollbar */
+}
+/* Hide horizontal scrollbar (top/bottom) */
+body {
+  overflow-x: hidden;   /* Prevent horizontal scrolling */
+}
+
+/* Optional: Hide vertical scrollbar completely */
+body::-webkit-scrollbar {
+  display: none; /* For Chrome, Safari */
+}
+
+body {
+  -ms-overflow-style: none;  /* For Internet Explorer and Edge */
+  scrollbar-width: none;     /* For Firefox */
+}
+* {
+  box-sizing: border-box; /* Prevents padding/margin from overflowing */
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+body {
+  overflow-x: hidden;  /* removes bottom scrollbar */
+  overflow-y: auto;    /* keeps side scrollbar */
+}
+

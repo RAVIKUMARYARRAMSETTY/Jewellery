@@ -1,0 +1,156 @@
+/* src/components/GiftCarousel.css */
+/* Fonts - only include if you need them; otherwise remove import line */
+/* @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Playfair+Display:wght@400;700&display=swap'); */
+
+.gift-carousel {
+  padding: 36px 0 56px;
+  text-align: center;
+  background: #fff;
+  width: 100%;
+}
+
+/* CENTERED inner wrapper so all content (pill + carousel + caption) is centered */
+.gift-inner {
+  max-width: 1100px; /* center limit: change to suit your layout width */
+  margin: 0 auto;
+  padding: 0 20px; /* safe horizontal padding */
+  box-sizing: border-box;
+}
+
+/* small pill subtitle above carousel */
+.gift-header { display:flex; justify-content:center; }
+.gift-subtitle-pill {
+  display: inline-block;
+  background: rgba(231, 223, 246, 0.9);
+  color: #6b21a8;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+/* carousel container centered inside .gift-inner */
+.carousel-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* centers the stage and arrows horizontally */
+  gap: 12px;
+  margin: 10px auto 18px;
+  max-width: 100%;
+  padding: 20px 12px;
+}
+
+/* stage holds cards - centered by margin auto */
+.carousel-stage {
+  position: relative;
+  width: 820px; /* visible stage width; change to 100% for full width behavior */
+  height: 260px;
+  perspective: 1200px;
+  display: block; /* we're absolutely positioning cards inside, so block is fine */
+  margin: 0 auto; /* ensure stage itself is centered */
+  overflow: visible;
+}
+
+/* make cards absolute so we can stack them with transforms */
+.carousel-stage .carousel-card {
+  position: absolute;
+  top: 0;
+  left: 50%;             /* left 50% combined with translateX(-50%) in inline style centers card */
+  transform-origin: center center;
+  transition: transform 420ms cubic-bezier(.2,.9,.3,1), box-shadow 250ms ease, opacity 300ms ease;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(11,16,25,0.06);
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 320px;     /* base card size (center is slightly larger) */
+  height: 240px;
+  opacity: 0.6;
+}
+
+/* center card gets a stronger look via inline style + helper class */
+.carousel-stage .carousel-card.is-center {
+  width: 360px;
+  height: 260px;
+  box-shadow: 0 20px 40px rgba(11,16,25,0.12);
+  opacity: 1;
+}
+
+/* image fills the card */
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+/* arrows */
+.carousel-arrow {
+  border: none;
+  background: rgba(255,255,255,0.95);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #222;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 16px rgba(11,16,25,0.06);
+  transition: transform .18s ease, background .18s ease;
+  user-select: none;
+  z-index: 40;
+}
+.carousel-arrow:hover { transform: translateY(-3px); background: #fff; }
+.carousel-arrow.left { margin-right: 8px; }
+.carousel-arrow.right { margin-left: 8px; }
+
+/* caption link below */
+.gift-caption {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 8px;
+  color: #222;
+  font-family: 'Montserrat', sans-serif;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  justify-content: center;
+}
+
+/* responsive: switch to horizontal scroll on smaller screens */
+@media (max-width: 880px) {
+  .carousel-stage { width: 100%; height: auto; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; display: block; }
+  .carousel-wrap { padding: 8px 6px; }
+  .carousel-stage .carousel-card {
+    position: relative;
+    left: 0;
+    display: inline-block;
+    width: calc(60vw);
+    min-width: 240px;
+    margin: 0 10px;
+    height: calc(60vw * 0.75);
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .carousel-stage .carousel-card.is-center { width: calc(70vw); height: calc(70vw * 0.72); }
+  .carousel-arrow { display: none; }
+  .gift-subtitle-pill { margin-bottom: 12px; }
+}
+
+/* small polish for very small screens */
+@media (max-width: 420px) {
+  .gift-subtitle-pill { font-size: 12px; padding: 6px 12px; }
+  .gift-caption { font-size: 14px; }
+}
+
+

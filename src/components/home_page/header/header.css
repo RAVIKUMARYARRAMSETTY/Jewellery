@@ -1,0 +1,138 @@
+/* Reset + scrollbar fix */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* remove horizontal scroll */
+  overflow-y: auto;   /* keep vertical scroll */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Universal box-sizing */
+*, *::before, *::after {
+  box-sizing: inherit;
+  max-width: 100%; /* prevents any element from overflowing */
+}
+
+/* Header styles */
+.site-header {
+  width: 100%;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Announcement bar */
+.announcement {
+  background: #111;
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+  padding: 6px 12px;
+}
+
+/* Top row */
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+}
+
+.left-group, .right-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Small links */
+.small-links a {
+  margin: 0 6px;
+  font-size: 14px;
+  text-decoration: none;
+  color: #444;
+}
+.small-links a:hover {
+  text-decoration: underline;
+}
+
+/* Brand center */
+.brand-center {
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Icons */
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Hamburger menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 22px;
+  height: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.hamburger-bar {
+  height: 2px;
+  background: #111;
+  border-radius: 1px;
+}
+
+/* Category nav */
+.category-nav {
+  border-top: 1px solid #ddd;
+  padding: 8px 0;
+}
+
+.cat-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cat-list li {
+  margin: 0 12px;
+}
+
+.cat-list a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #333;
+  padding: 6px 8px;
+  transition: color 0.2s ease;
+}
+
+.cat-list a:hover,
+.cat-list .active-cat {
+  color: #d32f2f; /* highlight active category */
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .cat-list {
+    display: none;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cat-list.open {
+    display: flex;
+  }
+}
